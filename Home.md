@@ -32,3 +32,31 @@ To find I2C addresses of the sensor devices, with the sensors connected, on the 
 From the output you can see the addresses. In my case, 0x53 is the accelerometer and 0x68 the gyroscope.
 
 **Note:** on 512MB Raspberry Pi Model B the I2C on the GPIO header is connected to bus 1, but on the earlier 256MB model, it is connected to bus 0, so you'll have to use `i2cdetect -y 0`
+
+## Example code
+
+Read accelerometer data values:
+
+```
+import time
+from adxl345 import SensorADXL345
+
+sensor = SensorADXL345(1, 0x53) # replace with your bus number and address
+sensor.default_init()
+time.sleep(0.1)
+ax, ay, az = sensor.read_data()
+print ax, ay, az
+```
+
+Read gyroscope data values:
+
+```
+import time
+from itg3200 import SensorITG3200
+
+sensor = SensorITG3200(1, 0x68) # replace with your bus number and address
+sensor.default_init()
+time.sleep(0.1)
+gx, gy, gz = sensor.read_data()
+print gx, gy, gz
+```
