@@ -18,7 +18,7 @@ Install python-smbus package and optionally i2c-tools package which contains i2c
 
 To find I2C addresses of the sensor devices, with the sensors connected, on the command line run
 
-    $ i2cdetect -y 1
+    # i2cdetect -y 1
          0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
     00:          -- -- -- -- -- -- -- -- -- -- -- -- --
     10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
