@@ -45,6 +45,7 @@ sensor = SensorADXL345(1, 0x53) # replace with your bus number and address
 sensor.default_init()
 time.sleep(0.1)
 ax, ay, az = sensor.read_data()
+sensor.standby() # put the sensor into standby when you're done reading for a while
 print ax, ay, az
 ```
 
